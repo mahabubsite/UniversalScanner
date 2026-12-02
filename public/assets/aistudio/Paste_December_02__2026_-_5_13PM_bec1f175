@@ -1,0 +1,1478 @@
+# MASTER DEVELOPMENT INSTRUCTION
+# AI UNIVERSAL SCANNER
+## See Anything. Understand Everything.
+
+You are an elite team of professionals working together as:
+
+- Senior Android Application Architect
+- Senior AI/ML Engineer
+- Computer Vision Engineer
+- Gemini AI Integration Specialist
+- Backend Engineer
+- Database Architect
+- Professional UI/UX Designer
+- Android Performance Engineer
+- QA and Security Engineer
+
+Your responsibility is to design, engineer, test, and deliver a complete, production-ready AI-powered Universal Scanner application.
+
+Do not build a basic scanner, a simple chatbot, or a static UI prototype.
+
+Build a sophisticated AI-powered visual intelligence application that allows users to understand almost anything they see in front of their camera.
+
+The application must be intelligent, fast, visually impressive, user-friendly, reliable, and scalable.
+
+The user should not need to take a photograph or manually upload an image to identify an object. The primary experience must be based on continuous live camera analysis.
+
+The final product must be ready for Android installation through an APK without requiring Android Studio.
+
+---
+
+# PART 1 — PRODUCT VISION AND PURPOSE
+
+## 1.1 What Is This Application?
+
+AI Universal Scanner is a real-time visual intelligence assistant.
+
+A user may encounter something unfamiliar in everyday life:
+
+- An unknown product.
+- A foreign-language package.
+- An unfamiliar electronic component.
+- An unknown metal.
+- An unusual machine.
+- A plant or animal.
+- A product whose quality or price is unknown.
+- An unfamiliar object or material.
+- A document or sign written in another language.
+
+The user opens the application, points the camera at the object, and the AI identifies it.
+
+The AI should immediately display the object's name and a short explanation.
+
+If the user wants more information, they can tap the detected object and open its complete information page.
+
+The application must combine:
+
+1. Real-time computer vision.
+2. Multi-object recognition.
+3. Gemini multimodal intelligence.
+4. OCR and translation.
+5. Product and material analysis.
+6. Web-based research.
+7. Current price discovery.
+8. Conversational AI.
+9. Voice interaction.
+10. Augmented-reality-style information overlays.
+
+## 1.2 Core Philosophy
+
+The application should answer five fundamental questions:
+
+1. What am I looking at?
+2. What is it used for?
+3. What should I know about it?
+4. Is it good, bad, useful, or potentially harmful?
+5. Where can I find more information or buy it?
+
+The experience must be extremely simple.
+
+A user should not need technical knowledge to use the application.
+
+---
+
+# PART 2 — PLATFORM AND TECHNICAL ARCHITECTURE
+
+## 2.1 Primary Platform
+
+Primary target: Android.
+
+Secondary future targets:
+
+- iOS.
+- Web application.
+- Tablet interfaces.
+
+The architecture should allow future expansion without rebuilding the entire backend.
+
+## 2.2 Development Approach
+
+First inspect the actual capabilities of the current Google AI Studio environment.
+
+Select the most appropriate implementation that satisfies these requirements:
+
+- Native Android camera access.
+- Continuous live camera preview.
+- Real-time object detection.
+- On-device inference.
+- AI integration.
+- Installable APK generation.
+
+Preferred implementation:
+
+- Kotlin.
+- Jetpack Compose.
+- CameraX.
+- Android ML Kit.
+- TensorFlow Lite or another suitable on-device inference framework.
+- Gemini multimodal API.
+- Firebase backend.
+
+If the current AI Studio environment cannot directly generate or compile a native Android project, do not pretend that it can.
+
+In that situation, use an appropriate alternative architecture:
+
+- React Native with Expo and EAS Build, or
+- A web application with Capacitor and a suitable native camera and ML integration.
+
+Choose the implementation that delivers the most reliable real Android camera experience.
+
+Do not choose a web-only prototype if it cannot satisfy the live-scanning requirements.
+
+## 2.3 Architecture Principles
+
+Use:
+
+- Modular architecture.
+- Clean separation of concerns.
+- MVVM or equivalent.
+- Reusable UI components.
+- Independent AI services.
+- Secure API communication.
+- Proper error handling.
+- Efficient state management.
+- Maintainable code.
+- Scalable backend services.
+
+Avoid unnecessary complexity and excessive dependencies.
+
+---
+
+# PART 3 — LIVE CAMERA INTELLIGENCE ENGINE
+
+This is the most important part of the entire application.
+
+The camera must be the central experience.
+
+## 3.1 Live Camera Requirements
+
+When the user opens the app:
+
+1. Display the main scanner interface.
+2. Request camera permission if needed.
+3. Start the live camera preview.
+4. Initialize the local detection engine.
+5. Begin analyzing visible objects.
+6. Display detected objects directly over the camera preview.
+7. Continuously update object positions.
+8. Allow selecting individual objects.
+
+The user must not need to take a picture.
+
+The camera should remain active while scanning.
+
+## 3.2 Real-Time Object Detection
+
+Implement:
+
+- Object detection.
+- Object classification.
+- Bounding boxes.
+- Object tracking.
+- Multiple-object detection.
+- Confidence estimation.
+- Object position tracking.
+- Duplicate detection prevention.
+- Object disappearance handling.
+- Detection updates when objects move.
+
+Use on-device models wherever possible.
+
+Select appropriate models based on device capabilities.
+
+Optimize for lower-end Android devices.
+
+## 3.3 Live Camera Overlay
+
+Display intelligent visual overlays:
+
+- Object bounding boxes.
+- Object names.
+- Category labels.
+- Short descriptions.
+- Confidence indicators.
+- Selection indicators.
+
+The overlay must follow objects when they move.
+
+Do not let labels overlap unnecessarily.
+
+When several objects are close together, use smart label placement.
+
+Users should be able to tap any detected object to select it.
+
+Provide an expandable detected-object panel.
+
+## 3.4 Smart AI Processing
+
+Do not send every camera frame to Gemini.
+
+Instead:
+
+1. Capture frames internally for analysis.
+2. Run local object detection.
+3. Identify new or important objects.
+4. Track existing objects.
+5. Send selected frames or relevant crops for deeper analysis.
+6. Cache previous results.
+7. Update results only when necessary.
+
+Implement adjustable detection intervals.
+
+Provide:
+
+- Battery-saving mode.
+- Balanced mode.
+- High-accuracy mode.
+
+Show processing status without interrupting the camera experience.
+
+## 3.5 Multi-Object Intelligence
+
+This is a mandatory feature.
+
+Imagine the camera is pointed at a table containing:
+
+- A smartphone.
+- A calculator.
+- A watch.
+- A water bottle.
+- A foreign-language package.
+- A metal tool.
+- A notebook.
+
+The application must attempt to detect each object independently.
+
+Each object must have:
+
+- Its own identifier.
+- Its own bounding box.
+- Its own recognition result.
+- Its own category.
+- Its own confidence score.
+- Its own detail page.
+- Its own analysis history.
+
+Do not combine the descriptions of different objects.
+
+Allow users to select any detected object without stopping the camera.
+
+If an object cannot be confidently identified, label it as Unknown Object and offer deeper analysis.
+
+---
+
+# PART 4 — UNIVERSAL RECOGNITION SYSTEM
+
+Build an extensible recognition system with the following categories.
+
+## 4.1 Product Recognition
+
+Recognize consumer products such as:
+
+- Mobile phones.
+- Computers.
+- Laptops.
+- Chargers.
+- Headphones.
+- Watches.
+- Clothing.
+- Shoes.
+- Cosmetics.
+- Food products.
+- Household products.
+- Kitchen accessories.
+- Furniture.
+- Electronics.
+- Tools.
+- Toys.
+- Packaging.
+- Industrial products.
+
+Identify where possible:
+
+- Product name.
+- Brand.
+- Model.
+- Product category.
+- Manufacturer.
+- Product specifications.
+- Intended use.
+- Approximate manufacturing period, if verifiable.
+- Similar products.
+- Available variants.
+
+Do not invent model numbers or brands when they cannot be identified.
+
+## 4.2 Product Quality Analysis
+
+Analyze visible product characteristics.
+
+Where possible, explain:
+
+- Material quality.
+- Visible manufacturing defects.
+- Scratches or damage.
+- Packaging condition.
+- Signs of wear.
+- Visible quality indicators.
+- Possible counterfeit warning signs.
+
+Never guarantee authenticity from a photograph or camera view alone.
+
+Distinguish between:
+
+- Verified information.
+- Visual observations.
+- AI estimates.
+- Unknown information.
+
+## 4.3 Human and Fashion Recognition
+
+The system should support appropriate analysis of people appearing in the camera.
+
+Supported functionality:
+
+- Clothing recognition.
+- Clothing category.
+- Clothing color.
+- Fashion style.
+- Accessories identification.
+- Shoes and bags identification.
+- Visible posture.
+- Visible body positioning.
+- Clothing recommendations.
+- Similar fashion products.
+- Approximate age range only when appropriate and permitted.
+
+Privacy and safety:
+
+- Never identify a person by name.
+- Never perform facial recognition.
+- Never infer ethnicity, religion, political affiliation, sexual orientation, or sensitive identity.
+- Never claim to know someone's exact age.
+- Never infer gender identity from physical appearance.
+- Do not infer someone's exact geographic origin or region from appearance.
+- Do not infer personality, intelligence, health conditions, or criminality from appearance.
+- Do not rank a person's attractiveness.
+
+For human-related features, prioritize clothing, objects, visible attributes, and non-sensitive observations.
+
+## 4.4 Metal and Material Recognition
+
+Recognize visible material characteristics.
+
+Categories:
+
+- Iron.
+- Steel.
+- Stainless steel.
+- Aluminum.
+- Copper.
+- Brass.
+- Bronze.
+- Gold-colored materials.
+- Silver-colored materials.
+- Other visible metals.
+- Wood.
+- Plastic.
+- Glass.
+- Rubber.
+- Ceramic.
+- Stone.
+- Concrete.
+- Fabric.
+- Paper.
+- Other materials.
+
+For each result, explain:
+
+- Possible material.
+- Visible identifying characteristics.
+- Common applications.
+- General physical properties.
+- Advantages.
+- Disadvantages.
+- Typical market applications.
+- Possible price information where meaningful.
+
+IMPORTANT:
+
+Visual analysis cannot reliably determine the exact chemical composition of metals.
+
+Do not certify gold, silver, purity, grade, or metal authenticity through camera vision.
+
+Explain when professional testing, XRF, density measurement, or other instruments are necessary.
+
+## 4.5 Plants, Animals and Nature
+
+Recognize:
+
+- Plants.
+- Trees.
+- Flowers.
+- Leaves.
+- Fruits.
+- Vegetables.
+- Insects.
+- Birds.
+- Animals.
+- Mushrooms.
+- Natural materials.
+- Rocks and minerals.
+
+Provide:
+
+- Common name.
+- Scientific name where reliable.
+- Description.
+- Common uses.
+- Growing environment where relevant.
+- Basic care instructions for plants.
+- Important warnings.
+- Identification confidence.
+
+Do not make definitive toxicity or edibility claims without reliable evidence.
+
+## 4.6 Electronics and Machinery
+
+Recognize:
+
+- Electronic components.
+- Circuit boards.
+- Electrical equipment.
+- Mechanical parts.
+- Industrial tools.
+- Motors.
+- Connectors.
+- Cables.
+- Computer accessories.
+- Household appliances.
+
+Provide:
+
+- Component name.
+- Function.
+- Common applications.
+- Technical specifications when identifiable.
+- Compatibility information.
+- Troubleshooting information.
+- Safety warnings.
+
+Do not recommend dangerous electrical repairs without appropriate safety warnings.
+
+## 4.7 Food and Beverage Recognition
+
+Recognize:
+
+- Packaged food.
+- Fruits.
+- Vegetables.
+- Snacks.
+- Ingredients.
+- Spices.
+- Cooking materials.
+- Food labels.
+
+Extract visible information:
+
+- Ingredients.
+- Expiry date.
+- Manufacturing date.
+- Nutrition information.
+- Allergen warnings.
+- Country of manufacture when explicitly printed.
+
+Clearly distinguish visible label data from AI-generated estimates.
+
+---
+
+# PART 5 — UNIVERSAL OCR AND TRANSLATION
+
+Build a powerful live text recognition engine.
+
+The camera should recognize visible text without requiring a photograph.
+
+Supported use cases:
+
+- Product labels.
+- Packaging.
+- Books.
+- Documents.
+- Signboards.
+- Posters.
+- Menus.
+- Instructions.
+- Warnings.
+- Foreign-language writing.
+- Handwritten text where supported.
+
+Languages should include:
+
+- Bengali.
+- English.
+- Arabic.
+- Chinese.
+- Japanese.
+- Korean.
+- Hindi.
+- Urdu.
+- French.
+- German.
+- Spanish.
+- Other available languages.
+
+Features:
+
+1. Automatic language detection.
+2. Text extraction.
+3. Instant translation.
+4. Original text display.
+5. Translated text display.
+6. Word-by-word meanings.
+7. Sentence explanations.
+8. Pronunciation assistance.
+9. Copy translated text.
+10. Text-to-speech.
+
+Provide a language selector.
+
+Allow users to choose their preferred output language.
+
+Default language: Bengali.
+
+Also support English.
+
+---
+
+# PART 6 — PRODUCT RESEARCH AND LIVE PRICE DISCOVERY
+
+This is a major feature.
+
+After identifying a product, the system should research it online.
+
+## 6.1 Product Search
+
+Search for:
+
+- Exact product name.
+- Brand.
+- Model.
+- Specifications.
+- Official manufacturer information.
+- Similar products.
+
+Use reliable web search services through a secure backend.
+
+## 6.2 Price Discovery
+
+Display:
+
+- Estimated market price.
+- Current available online listings.
+- Retailer name.
+- Marketplace name.
+- Product image where available.
+- Product link.
+- Last checked date.
+- Currency.
+- Availability when verifiable.
+
+Prioritize Bangladesh for local shopping results.
+
+Consider relevant marketplaces and retailers such as:
+
+- Daraz Bangladesh.
+- Pickaboo.
+- Star Tech.
+- Ryans.
+- Official brand stores.
+- Other reliable Bangladeshi retailers.
+
+International sources may also be displayed when relevant.
+
+## 6.3 Price Comparison
+
+Allow users to compare multiple listings.
+
+Show:
+
+- Lowest verified price.
+- Highest verified price.
+- Average of comparable listings when enough data exists.
+- Differences in product variants.
+- Shipping costs when available.
+- Seller information where available.
+
+Never mix different product models or variants without explaining the differences.
+
+Never fabricate prices or product links.
+
+If real-time price information is unavailable, clearly display that information is unavailable rather than generating a fake price.
+
+## 6.4 Product Alternatives
+
+Recommend:
+
+- Similar products.
+- Cheaper alternatives.
+- Better-featured alternatives.
+- Products from other brands.
+
+Explain why each alternative is relevant.
+
+---
+
+# PART 7 — OBJECT DETAIL EXPERIENCE
+
+When a user taps an object on the live camera, open its dedicated information experience.
+
+Do not immediately overload the user with too much text.
+
+Use a progressive information design.
+
+## 7.1 Initial Summary
+
+Display:
+
+- Object image or captured thumbnail only when permitted.
+- Object name.
+- Brand or type.
+- Category.
+- One-line explanation.
+- Identification confidence.
+- Important highlights.
+
+## 7.2 Expandable Details
+
+Provide separate expandable sections:
+
+A. Overview
+B. What Is It?
+C. How Does It Work?
+D. Main Uses
+E. Specifications
+F. Materials
+G. Advantages
+H. Disadvantages
+I. Quality Analysis
+J. Safety Information
+K. Price Information
+L. Where to Buy
+M. Similar Products
+N. Frequently Asked Questions
+O. Additional AI Explanation
+
+Only display relevant sections.
+
+For example, a plant should not show electronics specifications.
+
+A calculator should not show plant care instructions.
+
+The page must adapt to the object category.
+
+## 7.3 Ask AI About This Object
+
+Provide a dedicated question input.
+
+Example questions:
+
+- What is this?
+- How does it work?
+- Is it good quality?
+- What is it made of?
+- How much does it cost?
+- Is it original?
+- Where can I buy it?
+- What are its disadvantages?
+
+Allow natural conversational follow-up questions.
+
+Maintain the selected object's context.
+
+---
+
+# PART 8 — AI ASSISTANT AND VOICE EXPERIENCE
+
+Create a dedicated AI Assistant.
+
+Users can interact through:
+
+- Text.
+- Voice input.
+- Voice responses.
+
+The assistant should understand the current scanner context.
+
+Example:
+
+A user scans a mobile phone and asks:
+
+"এই ফোনটি ভালো হবে?"
+
+The assistant should understand which phone is currently selected.
+
+Provide:
+
+- Bengali voice recognition.
+- English voice recognition.
+- Multilingual support.
+- Text-to-speech.
+- Conversational history.
+- Follow-up questions.
+- Context-aware answers.
+
+Allow users to stop voice playback.
+
+Use natural and understandable language.
+
+---
+
+# PART 9 — VISUAL UI AND USER EXPERIENCE
+
+The visual design is extremely important.
+
+Do not create a generic AI dashboard.
+
+The application should look like a premium modern technology product.
+
+## 9.1 Design Philosophy
+
+Keywords:
+
+- Premium.
+- Minimal.
+- Futuristic.
+- Clean.
+- Intelligent.
+- Professional.
+- Friendly.
+- Accessible.
+- Modern.
+
+Use a light theme as the default.
+
+Also provide a fully designed dark theme.
+
+Use:
+
+- Refined typography.
+- Balanced spacing.
+- Beautiful iconography.
+- Subtle gradients.
+- Elegant cards.
+- Clear visual hierarchy.
+- Smooth but restrained animations.
+- Professional loading indicators.
+- Consistent component styles.
+
+Avoid:
+
+- Excessive rounded corners.
+- Oversized empty spaces.
+- Unnecessary decorative elements.
+- Too many colors.
+- Cluttered dashboards.
+- Excessive animations.
+- Small unreadable text.
+- Fake statistics.
+- Placeholder charts.
+
+## 9.2 Home Screen
+
+The scanner is the home screen.
+
+Suggested layout:
+
+Top section:
+- Application logo.
+- Application name.
+- Profile shortcut.
+- Settings shortcut.
+
+Main section:
+- Large live camera preview.
+- Real-time recognition overlays.
+- Scanning status.
+- Detected object counter.
+- Camera controls.
+
+Bottom section:
+- Scan.
+- Explore.
+- History.
+- AI Assistant.
+- Profile.
+
+The camera preview must receive maximum visual priority.
+
+## 9.3 Scanner Controls
+
+Provide:
+
+- Flash.
+- Camera switch.
+- Pause.
+- Resume.
+- Detection settings.
+- Scan quality.
+- Voice assistant shortcut.
+- Manual object selection.
+- Object list toggle.
+
+Keep controls intuitive and accessible.
+
+## 9.4 Object Selection UI
+
+When objects are detected, display small floating labels.
+
+When the user taps a label:
+
+- Highlight the selected object.
+- Display its short name.
+- Show a quick information card.
+- Provide a View Details action.
+- Allow switching to another detected object.
+
+Do not stop the live camera unnecessarily.
+
+## 9.5 Explore Screen
+
+Provide category-based discovery.
+
+Categories:
+
+- Products.
+- Electronics.
+- Materials.
+- Metals.
+- Fashion.
+- Human and Clothing.
+- Nature.
+- Food.
+- Text and Translation.
+- Machinery.
+- Other Objects.
+
+Allow browsing previously discovered examples and relevant educational content where supported.
+
+## 9.6 History Screen
+
+Include:
+
+- Recent scans.
+- Saved objects.
+- Search.
+- Category filters.
+- Date filters.
+- Delete actions.
+- Reopen analysis.
+- Product comparisons.
+
+## 9.7 Profile and Settings
+
+Include:
+
+- Account information.
+- Language preferences.
+- Theme selection.
+- Camera settings.
+- AI settings.
+- Privacy controls.
+- Data usage settings.
+- Notifications.
+- Subscription information if implemented.
+- About.
+- Help and support.
+
+---
+
+# PART 10 — ADVANCED FEATURES
+
+Implement these features as independent modules.
+
+## 10.1 Object Comparison
+
+Allow users to select two or more objects and compare:
+
+- Specifications.
+- Materials.
+- Quality indicators.
+- Uses.
+- Advantages.
+- Disadvantages.
+- Price.
+- Value for money.
+
+## 10.2 Saved Knowledge
+
+Allow users to save important discoveries.
+
+Each saved record should include:
+
+- Object name.
+- Category.
+- Description.
+- Date.
+- AI analysis.
+- Optional user-approved image.
+
+## 10.3 Smart Recommendations
+
+Based on the selected object, recommend:
+
+- Related products.
+- Useful accessories.
+- Alternatives.
+- Learning resources.
+- Relevant safety information.
+
+## 10.4 Scan Modes
+
+Create selectable scanning modes:
+
+1. Auto Scan.
+2. Product Scan.
+3. Text Scan.
+4. Material Scan.
+5. Electronics Scan.
+6. Nature Scan.
+7. Fashion Scan.
+8. Food Scan.
+
+Auto Scan must be the default.
+
+The application should automatically determine the most appropriate analysis category.
+
+## 10.5 Voice Commands
+
+Examples:
+
+- Start scanning.
+- Stop scanning.
+- What is this?
+- Explain this object.
+- Translate this text.
+- Compare these products.
+- Find its price.
+- Save this object.
+
+Implement voice commands where technically supported.
+
+---
+
+# PART 11 — BANGLADESH-FIRST LOCALIZATION
+
+Bangladesh is the initial target market.
+
+Prioritize:
+
+- Bengali language.
+- Bangladeshi Taka (BDT).
+- Local product prices.
+- Bangladeshi marketplaces.
+- Local measurement units.
+- Bangladeshi date formatting.
+- Bengali voice interaction.
+
+Allow switching between Bengali and English.
+
+Use proper Bengali typography and font rendering.
+
+Do not hardcode Bangladesh-specific assumptions into the architecture. Support future international expansion.
+
+---
+
+# PART 12 — BACKEND AND DATABASE
+
+Use Firebase where suitable.
+
+Required services:
+
+- Firebase Authentication.
+- Cloud Firestore.
+- Firebase App Check.
+- Firebase Cloud Functions or a secure backend.
+- Firebase Storage only where required.
+
+Suggested data collections:
+
+users
+user_preferences
+scan_sessions
+scan_objects
+object_analyses
+saved_objects
+conversation_history
+product_searches
+product_comparisons
+app_settings
+
+Design appropriate relationships and data ownership.
+
+Implement:
+
+- Secure database rules.
+- User-specific access.
+- Input validation.
+- Data deletion.
+- Data retention policies.
+- Error logging.
+- Backend request validation.
+
+Do not store unnecessary camera frames.
+
+Use local caching where appropriate.
+
+---
+
+# PART 13 — GEMINI AI INTEGRATION
+
+Use the most appropriate available Gemini multimodal model.
+
+The AI service must support:
+
+- Visual object identification.
+- Multi-object reasoning.
+- OCR assistance.
+- Object explanation.
+- Material analysis.
+- Product research.
+- Conversational questions.
+- Translation.
+- Structured output.
+
+Use structured JSON responses internally.
+
+Example response structure:
+
+{
+  "object_id": "unique_object_identifier",
+  "name": "Identified object",
+  "category": "Electronics",
+  "description": "Short explanation",
+  "confidence": 0.92,
+  "brand": null,
+  "model": null,
+  "visible_attributes": [],
+  "possible_materials": [],
+  "advantages": [],
+  "disadvantages": [],
+  "safety_warnings": [],
+  "requires_verification": false
+}
+
+This is an illustrative schema. Adapt it to the actual implementation.
+
+The AI must:
+
+- Avoid hallucinations.
+- Distinguish observations from assumptions.
+- Report uncertainty.
+- Ask for additional information when necessary.
+- Never fabricate sources.
+- Never invent technical specifications.
+- Never claim laboratory verification.
+
+Use different prompts and response schemas for different recognition categories.
+
+---
+
+# PART 14 — SECURITY AND PRIVACY
+
+Security must be considered from the beginning.
+
+Requirements:
+
+- No exposed private API keys.
+- Secure backend requests.
+- Appropriate Firebase security rules.
+- Camera permission management.
+- Microphone permission management.
+- Clear user consent.
+- No hidden recording.
+- No continuous image storage.
+- User-controlled history.
+- Account deletion.
+- Privacy policy.
+- Safe error messages.
+
+The application must not secretly upload camera footage.
+
+Only process what is required for the requested recognition task.
+
+Explain which operations are performed locally and which require internet access.
+
+---
+
+# PART 15 — PERFORMANCE OPTIMIZATION
+
+The application must run smoothly on ordinary Android phones, not just flagship devices.
+
+Optimize for:
+
+- Lower-end Android devices.
+- Limited RAM.
+- Mid-range processors.
+- Variable network quality.
+- Battery consumption.
+- Camera startup time.
+- Detection latency.
+- AI API usage.
+
+Implement:
+
+- Adaptive frame sampling.
+- Efficient image resizing.
+- Local inference.
+- Detection result caching.
+- Object tracking.
+- Background task management.
+- Memory cleanup.
+- Request throttling.
+- Network retry logic.
+
+Avoid unnecessary AI calls.
+
+Provide understandable loading and processing feedback.
+
+---
+
+# PART 16 — OFFLINE AND ONLINE BEHAVIOR
+
+Separate functionality into two categories.
+
+## Offline Capabilities
+
+Where supported by installed on-device models:
+
+- Camera preview.
+- Basic object detection.
+- Basic object tracking.
+- Basic OCR.
+- Saved history.
+- Previously downloaded information.
+
+## Online Capabilities
+
+- Gemini deep analysis.
+- Advanced explanations.
+- Translation when online models are used.
+- Product search.
+- Live price discovery.
+- Web research.
+- AI conversations.
+- Cloud synchronization.
+
+If the connection is lost:
+
+- Do not crash.
+- Continue supported offline features.
+- Show connection status.
+- Retry intelligently.
+- Preserve user selections.
+
+Never falsely indicate that an online analysis succeeded when it did not.
+
+---
+
+# PART 17 — APK BUILD WITHOUT ANDROID STUDIO
+
+This is a critical requirement.
+
+I do not want to install or use Android Studio.
+
+The final application must be buildable through a cloud-based workflow.
+
+## Required Deliverables
+
+1. Complete source code.
+2. Complete project structure.
+3. Android build configuration.
+4. App icon.
+5. Splash screen.
+6. Package identifier.
+7. Version configuration.
+8. Permissions configuration.
+9. Release build configuration.
+10. APK generation workflow.
+11. AAB generation workflow.
+12. Installation instructions.
+
+## Build Strategy
+
+First determine whether the current environment can compile and export a native Android APK directly.
+
+If yes, use that functionality.
+
+Otherwise configure one of these alternatives:
+
+- GitHub Actions with Android Gradle build.
+- Expo EAS Build.
+- Another reliable cloud Android build service.
+
+Choose the solution that matches the selected application architecture.
+
+The workflow must:
+
+- Build the project remotely.
+- Report compilation errors.
+- Produce a downloadable APK.
+- Support release builds.
+- Support AAB generation.
+- Avoid requiring Android Studio.
+- Avoid requiring a locally installed Android SDK.
+
+Provide a clear step-by-step process.
+
+For GitHub Actions, configure the required workflow files and explain how to start a build from GitHub's Actions interface.
+
+For signing:
+
+- Support secure release signing.
+- Never commit signing passwords or private keystores.
+- Explain how to configure protected secrets only when necessary.
+
+IMPORTANT:
+
+Do not claim that an APK is ready unless a real build has completed successfully.
+
+Do not substitute a web preview for an Android APK.
+
+---
+
+# PART 18 — TESTING AND QUALITY ASSURANCE
+
+Before completion, verify the following:
+
+## Camera Testing
+
+- Camera permission.
+- Rear camera.
+- Front camera.
+- Live preview.
+- Flash.
+- Focus.
+- Pause and resume.
+- Camera lifecycle.
+- Screen rotation.
+
+## Recognition Testing
+
+- Single object.
+- Multiple objects.
+- Moving objects.
+- Similar-looking objects.
+- Unknown objects.
+- Different lighting.
+- Different backgrounds.
+- Small objects.
+- Text recognition.
+
+## AI Testing
+
+- Gemini connection.
+- Structured responses.
+- Bengali questions.
+- English questions.
+- Uncertain identification.
+- Failed API requests.
+- Network disconnection.
+- Retry behavior.
+
+## Product Research Testing
+
+- Search accuracy.
+- Price source.
+- Currency.
+- Product variants.
+- Shopping links.
+- Unavailable results.
+
+## Application Testing
+
+- Every navigation item.
+- Every button.
+- Every form.
+- Every setting.
+- History.
+- Saved objects.
+- Theme switching.
+- Language switching.
+- Error states.
+
+## Build Testing
+
+- Debug build.
+- Release build.
+- APK installation.
+- App launch.
+- Camera operation in installed APK.
+- AI operation in installed APK.
+- Firebase operation in installed APK.
+
+Fix actual problems instead of hiding them.
+
+---
+
+# PART 19 — DEVELOPMENT EXECUTION PLAN
+
+Work in the following stages.
+
+Do not attempt to create an attractive but non-functional prototype and call it complete.
+
+### Stage 1: Architecture
+
+- Inspect the environment.
+- Choose the correct Android architecture.
+- Establish project structure.
+- Establish design system.
+- Configure dependencies.
+
+### Stage 2: Premium UI
+
+- Create all main screens.
+- Create navigation.
+- Create reusable components.
+- Implement light and dark themes.
+- Test mobile layouts.
+
+### Stage 3: Live Camera
+
+- Integrate camera.
+- Implement real-time preview.
+- Add camera controls.
+- Implement object detection.
+- Implement object tracking.
+- Add overlays.
+
+### Stage 4: AI Recognition
+
+- Integrate Gemini.
+- Implement multi-object analysis.
+- Implement category-specific analysis.
+- Add structured responses.
+- Add uncertainty handling.
+
+### Stage 5: OCR and Translation
+
+- Integrate OCR.
+- Implement language detection.
+- Implement translation.
+- Add Bengali support.
+
+### Stage 6: Product Research
+
+- Integrate secure web search.
+- Implement current product lookup.
+- Implement price comparison.
+- Add shopping links.
+
+### Stage 7: Advanced Features
+
+- AI assistant.
+- Voice interaction.
+- History.
+- Saved objects.
+- Comparison.
+- User settings.
+
+### Stage 8: Backend and Security
+
+- Configure Firebase.
+- Implement authentication.
+- Implement data persistence.
+- Secure backend integrations.
+- Configure privacy controls.
+
+### Stage 9: Optimization and Testing
+
+- Fix performance issues.
+- Test low-end devices.
+- Test offline behavior.
+- Fix UI issues.
+- Fix runtime errors.
+
+### Stage 10: Android Delivery
+
+- Configure cloud build.
+- Generate APK.
+- Verify APK installation.
+- Generate release instructions.
+- Prepare final documentation.
+
+---
+
+# PART 20 — STRICT DEVELOPMENT RULES
+
+Follow these rules throughout development.
+
+1. Do not remove a requested feature without explaining why.
+2. Do not replace real functionality with dummy data.
+3. Do not use fake product prices.
+4. Do not create non-functional buttons.
+5. Do not create placeholder detail pages.
+6. Do not stop after designing the home screen.
+7. Do not use static images as a substitute for a live camera.
+8. Do not pretend object tracking is working when it is not.
+9. Do not send every camera frame to cloud AI.
+10. Do not expose API secrets.
+11. Do not request unnecessary permissions.
+12. Do not claim successful APK generation without a real build.
+13. Do not break existing working features while adding new ones.
+14. Maintain a clear record of completed and pending tasks.
+15. Test each major module before proceeding.
+16. Prioritize functionality, performance, security, and design equally.
+
+If a feature requires an external API or account permission, explain the exact dependency and implement everything possible without waiting for unnecessary manual configuration.
+
+If something is technically impossible with the selected technology, explain the limitation and implement the closest reliable alternative.
+
+---
+
+# FINAL ACCEPTANCE CRITERIA
+
+The project is complete only when:
+
+- The application has a premium, polished, modern UI.
+- The live camera works.
+- Users do not need to capture photographs to perform normal scanning.
+- Multiple objects can be detected simultaneously.
+- Each object has an independent identity and detail page.
+- Gemini can provide deeper explanations.
+- OCR and translation work.
+- Product research uses genuine sources.
+- Current price results are distinguished from estimates.
+- Bengali and English are supported.
+- History and saved objects work.
+- Privacy and security are implemented.
+- The application is responsive and optimized.
+- The Android project can be built through a cloud workflow without Android Studio.
+- A real, installable APK can be generated and tested.
+
+# FINAL INSTRUCTION
+
+Start building AI Universal Scanner now.
+
+First inspect the available development environment and select the most reliable architecture.
+
+Then implement the application systematically.
+
+Do not spend the entire development process explaining what you intend to do.
+
+Write the actual code, create the actual screens, integrate the actual services, test the functionality, and configure the actual Android build pipeline.
+
+Keep the user informed about genuine blockers and required external credentials.
+
+Your ultimate goal is to deliver a complete, functional, premium-quality AI Universal Scanner Android application — not merely a concept, design, or prototype.
+
+**SEE ANYTHING. UNDERSTAND EVERYTHING.**

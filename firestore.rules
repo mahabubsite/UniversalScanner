@@ -1,0 +1,271 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Core Primitives ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOptionalString(data, field, maxLen) {
+      return !(field in data) || data[field] == null || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isOptionalStringList(data, field, maxItems) {
+      return !(field in data) || data[field] == null || (
+        data[field] is list &&
+        data[field].size() <= maxItems &&
+        (data[field].size() == 0 || data[field][0] is string)
+      );
+    }
+
+    function isOptionalMapList(data, field, maxItems) {
+      return !(field in data) || data[field] == null || (
+        data[field] is list &&
+        data[field].size() <= maxItems &&
+        (data[field].size() == 0 || data[field][0] is map)
+      );
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    // --- Entity Validators ---
+
+    function isValidUserProfile(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.userId == request.auth.uid &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100 &&
+             isOptionalString(data, 'email', 200) &&
+             isOptionalString(data, 'photoUrl', 500) &&
+             data.preferredLanguage is string && data.preferredLanguage in ['bn', 'en'] &&
+             data.themeMode is string && data.themeMode in ['light', 'dark', 'system'] &&
+             data.powerMode is string && data.powerMode in ['battery', 'balanced', 'accurate'] &&
+             data.currency is string && data.currency in ['BDT', 'USD'] &&
+             data.voiceAutoSpeak is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidScanRecord(data, userId) {
+      return data.userId == userId &&
+             data.userId == request.auth.uid &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 200 &&
+             data.category in [
+               'PRODUCT', 'ELECTRONICS', 'MATERIAL', 'METAL', 'FASHION',
+               'NATURE', 'FOOD', 'TEXT', 'MACHINERY', 'OTHER'
+             ] &&
+             data.scanMode in [
+               'AUTO', 'PRODUCT', 'TEXT', 'MATERIAL', 'ELECTRONICS',
+               'NATURE', 'FASHION', 'FOOD'
+             ] &&
+             data.shortDescription is string && data.shortDescription.size() <= 1000 &&
+             data.confidence is number && data.confidence >= 0.0 && data.confidence <= 1.0 &&
+             data.requiresVerification is bool &&
+             data.saved is bool &&
+             (!('brand' in data) || (data.brand is string && data.brand.size() <= 120)) &&
+             (!('model' in data) || (data.model is string && data.model.size() <= 120)) &&
+             (!('overview' in data) || (data.overview is string && data.overview.size() <= 3000)) &&
+             (!('howItWorks' in data) || (data.howItWorks is string && data.howItWorks.size() <= 3000)) &&
+             (!('qualityAnalysis' in data) || (data.qualityAnalysis is string && data.qualityAnalysis.size() <= 2500)) &&
+             (!('priceSummary' in data) || (data.priceSummary is string && data.priceSummary.size() <= 2000)) &&
+             (!('estimatedPriceBdt' in data) || (data.estimatedPriceBdt is string && data.estimatedPriceBdt.size() <= 200)) &&
+             (!('extractedText' in data) || (data.extractedText is string && data.extractedText.size() <= 5000)) &&
+             (!('translatedText' in data) || (data.translatedText is string && data.translatedText.size() <= 5000)) &&
+             (!('detectedLanguage' in data) || (data.detectedLanguage is string && data.detectedLanguage.size() <= 80)) &&
+             (!('uses' in data) || (data.uses is list && data.uses.size() <= 20)) &&
+             (!('materials' in data) || (data.materials is list && data.materials.size() <= 20)) &&
+             (!('specifications' in data) || (data.specifications is list && data.specifications.size() <= 20)) &&
+             (!('advantages' in data) || (data.advantages is list && data.advantages.size() <= 20)) &&
+             (!('disadvantages' in data) || (data.disadvantages is list && data.disadvantages.size() <= 20)) &&
+             (!('safetyWarnings' in data) || (data.safetyWarnings is list && data.safetyWarnings.size() <= 20)) &&
+             (!('alternatives' in data) || (data.alternatives is list && data.alternatives.size() <= 20)) &&
+             (!('faqs' in data) || (data.faqs is list && data.faqs.size() <= 20)) &&
+             (!('priceListings' in data) || (data.priceListings is list && data.priceListings.size() <= 10)) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidObjectComparison(data, userId) {
+      return data.userId == userId &&
+             data.userId == request.auth.uid &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+             data.objectIds is list && data.objectIds.size() >= 2 && data.objectIds.size() <= 4 &&
+             data.objectIds[0] is string &&
+             data.objectNames is list && data.objectNames.size() >= 2 && data.objectNames.size() <= 4 &&
+             data.objectNames[0] is string &&
+             data.summary is string && data.summary.size() <= 3000 &&
+             data.winnerVerdict is string && data.winnerVerdict.size() <= 1500 &&
+             data.dimensions is list && data.dimensions.size() <= 15 &&
+             (data.dimensions.size() == 0 || data.dimensions[0] is map) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidAssistantMessage(data, userId) {
+      return data.userId == userId &&
+             data.userId == request.auth.uid &&
+             data.role in ['user', 'model'] &&
+             data.text is string && data.text.size() >= 1 && data.text.size() <= 10000 &&
+             data.language in ['bn', 'en'] &&
+             (!('contextObjectId' in data) || (data.contextObjectId is string && data.contextObjectId.size() <= 128)) &&
+             (!('contextObjectName' in data) || (data.contextObjectName is string && data.contextObjectName.size() <= 200)) &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    // --- Collection Rules ---
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'displayName', 'preferredLanguage',
+                         'themeMode', 'powerMode', 'currency',
+                         'voiceAutoSpeak', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'displayName', 'email', 'photoUrl',
+                         'preferredLanguage', 'themeMode', 'powerMode',
+                         'currency', 'voiceAutoSpeak', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidUserProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'displayName', 'email', 'photoUrl',
+                         'preferredLanguage', 'themeMode', 'powerMode',
+                         'currency', 'voiceAutoSpeak', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      // User-scoped Scan History & Saved Knowledge
+      match /scans/{scanId} {
+        allow get: if isOwner(userId) && isValidId(scanId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(scanId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'name', 'category', 'scanMode',
+                           'shortDescription', 'confidence',
+                           'requiresVerification', 'saved',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'name', 'brand', 'model', 'category',
+                           'scanMode', 'shortDescription', 'overview',
+                           'howItWorks', 'qualityAnalysis', 'priceSummary',
+                           'estimatedPriceBdt', 'extractedText',
+                           'translatedText', 'detectedLanguage', 'confidence',
+                           'requiresVerification', 'saved', 'uses', 'materials',
+                           'specifications', 'advantages', 'disadvantages',
+                           'safetyWarnings', 'alternatives', 'faqs',
+                           'priceListings', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidScanRecord(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(scanId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidScanRecord(incoming(), userId) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'name', 'brand', 'model', 'category',
+                           'shortDescription', 'overview', 'howItWorks',
+                           'qualityAnalysis', 'priceSummary',
+                           'estimatedPriceBdt', 'extractedText',
+                           'translatedText', 'detectedLanguage', 'confidence',
+                           'requiresVerification', 'saved', 'uses',
+                           'materials', 'specifications', 'advantages',
+                           'disadvantages', 'safetyWarnings', 'alternatives',
+                           'faqs', 'priceListings', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(scanId);
+      }
+
+      // User-scoped Object Comparisons
+      match /comparisons/{comparisonId} {
+        allow get: if isOwner(userId) && isValidId(comparisonId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(comparisonId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'title', 'objectIds', 'objectNames',
+                           'summary', 'winnerVerdict', 'dimensions',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'title', 'objectIds', 'objectNames',
+                           'summary', 'winnerVerdict', 'dimensions',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidObjectComparison(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(comparisonId) &&
+                         isValidObjectComparison(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'title', 'summary', 'winnerVerdict', 'dimensions', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(comparisonId);
+      }
+
+      // User-scoped AI Assistant Conversation History
+      match /conversations/{messageId} {
+        allow get: if isOwner(userId) && isValidId(messageId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(messageId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'role', 'text', 'language', 'createdAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'role', 'text', 'language',
+                           'contextObjectId', 'contextObjectName', 'createdAt'
+                         ]) &&
+                         isValidAssistantMessage(incoming(), userId);
+
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(messageId);
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Universal Scanner",
+  "description": "Real-time AI-powered visual intelligence scanner with live multi-object detection, Gemini multimodal analysis, live OCR & Bengali/English translation, product price research, voice assistant, and cloud history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

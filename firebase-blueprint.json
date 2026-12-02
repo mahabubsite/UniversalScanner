@@ -1,0 +1,110 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Authenticated user profile and Universal Scanner preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "Display name (1-100 chars)." },
+        "email": { "type": "string", "description": "Optional user email address (PII, owner-only)." },
+        "photoUrl": { "type": "string", "description": "Optional profile photo URL." },
+        "preferredLanguage": { "type": "string", "enum": ["bn", "en"], "description": "UI & AI output language (Bengali default)." },
+        "themeMode": { "type": "string", "enum": ["light", "dark", "system"], "description": "Selected visual theme." },
+        "powerMode": { "type": "string", "enum": ["battery", "balanced", "accurate"], "description": "Live scanning interval & AI usage mode." },
+        "currency": { "type": "string", "enum": ["BDT", "USD"], "description": "Preferred price discovery currency." },
+        "voiceAutoSpeak": { "type": "boolean", "description": "Whether assistant answers speak aloud automatically." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "displayName", "preferredLanguage", "themeMode", "powerMode", "currency", "voiceAutoSpeak", "createdAt", "updatedAt"]
+    },
+    "ScanRecord": {
+      "title": "Scan Record",
+      "description": "Individual scanned object analysis, OCR translation, and product price research record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "name": { "type": "string", "description": "Identified object name." },
+        "brand": { "type": "string", "description": "Optional brand name if visually verifiable." },
+        "model": { "type": "string", "description": "Optional model identifier if visually verifiable." },
+        "category": { "type": "string", "enum": ["PRODUCT", "ELECTRONICS", "MATERIAL", "METAL", "FASHION", "NATURE", "FOOD", "TEXT", "MACHINERY", "OTHER"] },
+        "scanMode": { "type": "string", "enum": ["AUTO", "PRODUCT", "TEXT", "MATERIAL", "ELECTRONICS", "NATURE", "FASHION", "FOOD"] },
+        "shortDescription": { "type": "string", "description": "Concise one-line explanation." },
+        "overview": { "type": "string", "description": "Detailed overview." },
+        "howItWorks": { "type": "string", "description": "Functional explanation." },
+        "qualityAnalysis": { "type": "string", "description": "Visible condition & quality observations." },
+        "priceSummary": { "type": "string", "description": "Market price explanation distinguishing verified vs estimate." },
+        "estimatedPriceBdt": { "type": "string", "description": "Price range string in BDT or preferred currency." },
+        "extractedText": { "type": "string", "description": "Original OCR extracted text." },
+        "translatedText": { "type": "string", "description": "Translated text output." },
+        "detectedLanguage": { "type": "string", "description": "Detected source language of OCR text." },
+        "confidence": { "type": "number", "description": "Identification confidence 0.0 to 1.0." },
+        "requiresVerification": { "type": "boolean", "description": "Whether lab/expert verification is required." },
+        "saved": { "type": "boolean", "description": "Whether bookmarked in Saved Knowledge." },
+        "uses": { "type": "array", "description": "Primary uses (max 20)." },
+        "materials": { "type": "array", "description": "Possible visible materials (max 20)." },
+        "specifications": { "type": "array", "description": "Key specifications (max 20)." },
+        "advantages": { "type": "array", "description": "Key advantages (max 20)." },
+        "disadvantages": { "type": "array", "description": "Limitations or drawbacks (max 20)." },
+        "safetyWarnings": { "type": "array", "description": "Safety notes and disclaimers (max 20)." },
+        "alternatives": { "type": "array", "description": "Similar products or alternatives (max 20)." },
+        "faqs": { "type": "array", "description": "Frequently asked questions (max 20)." },
+        "priceListings": { "type": "array", "description": "Grounded marketplace listings (max 10)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "name", "category", "scanMode", "shortDescription", "confidence", "requiresVerification", "saved", "createdAt", "updatedAt"]
+    },
+    "ObjectComparison": {
+      "title": "Object Comparison",
+      "description": "AI side-by-side comparison across two to four scanned objects.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Comparison title." },
+        "objectIds": { "type": "array", "description": "2 to 4 compared scan document IDs." },
+        "objectNames": { "type": "array", "description": "2 to 4 compared object names." },
+        "summary": { "type": "string", "description": "Overall comparison summary." },
+        "winnerVerdict": { "type": "string", "description": "Value-for-money and suitability verdict." },
+        "dimensions": { "type": "array", "description": "Structured comparison rows (max 15)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "title", "objectIds", "objectNames", "summary", "winnerVerdict", "dimensions", "createdAt", "updatedAt"]
+    },
+    "AssistantMessage": {
+      "title": "Assistant Message",
+      "description": "Context-aware conversational AI assistant turn.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "text": { "type": "string", "description": "Message body (1-10000 chars)." },
+        "language": { "type": "string", "enum": ["bn", "en"] },
+        "contextObjectId": { "type": "string", "description": "Optional scanned object ID context." },
+        "contextObjectName": { "type": "string", "description": "Optional scanned object display name context." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "role", "text", "language", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated user profile and scanner preferences."
+    },
+    "/users/{userId}/scans/{scanId}": {
+      "schema": { "$ref": "#/entities/ScanRecord" },
+      "description": "Owner-isolated scan history and saved knowledge records."
+    },
+    "/users/{userId}/comparisons/{comparisonId}": {
+      "schema": { "$ref": "#/entities/ObjectComparison" },
+      "description": "Owner-isolated multi-object comparisons."
+    },
+    "/users/{userId}/conversations/{messageId}": {
+      "schema": { "$ref": "#/entities/AssistantMessage" },
+      "description": "Owner-isolated AI assistant conversation turns."
+    }
+  }
+}
